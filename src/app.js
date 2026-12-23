@@ -27,9 +27,6 @@ menu();
 const lon=new Date(new Date().toLocaleString('en-US',{timeZone:'Europe/London'})),h=lon.getHours()+lon.getMinutes()/60,wd=lon.getDay(),hol=[1125,1126,1].includes(lon.getMonth()*100+lon.getDate()),isOpen=wd>1&&!hol&&h>=10&&h<(wd===6?18:18.5);
 $('#open').textContent=isOpen?`Open now until ${wd===6?'6pm':'6:30pm'}`:'Closed now. Book online any time.';
 
-// The loyalty card
-let n=4;const st=$('#stamps'),card=()=>{st.replaceChildren(...Array.from({length:10},(_,i)=>el('span',{className:i<n?'on':'',textContent:i<n?'✓':i===4?'Half price brows':i===9?'Free':''})));$('#say').textContent=n>=10?'Free Shellac earned.':n===5?'Half price brows earned.':`${10-n} more ${n===9?'visit':'visits'} to a free Shellac.`;$('#stamp').textContent=n>=10?'Start a new card':'Add a visit'};card();$('#stamp').onclick=()=>{n=n>=10?0:n+1;card()};
-
 // The film and the colours to try on
 beats();const set=film({clips:1,tint:true}),sw=$('.sw');
 [['Lilly turquoise','#35c9c0'],['Cherry',null,'#c8143c'],['Tangerine','#ff5a1f'],['Plum','#6b1d7a'],['Cobalt','#1f3fd6'],['Ink','#17121a']].forEach(([nm,h,c],i)=>{const k=el('button',{type:'button',ariaLabel:nm});k.style.setProperty('--c',c||h);k.setAttribute('aria-pressed',!i);k.onclick=()=>{[...sw.children].forEach(x=>x.setAttribute('aria-pressed',x===k));$('#shade').textContent=nm;set(h)};sw.append(k)});set('#35c9c0');
